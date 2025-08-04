@@ -19,7 +19,7 @@ class ImportUserPostCommentsJob < ApplicationJob
     end
 
     PostComment.import(comments, on_duplicate_key_ignore: true)
-    ApprovalPostCommentsJob.perform_later(state: 'novo')
+    ApprovalPostCommentsJob.perform_later(state: 'novo')  
   rescue StandardError => e
     Rails.logger.error "Error importing comments for post #{post.id}: #{e.message}"
   end
